@@ -1,0 +1,29 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Buddy AI | Signup{% endblock %}
+
+{% block content %}
+<section class="form-section">
+    <div class="form-box">
+        <h2>Signup</h2>
+        <p>Create your Buddy AI account (Admin only)</p>
+
+        {% if messages %}
+            <div style="margin-bottom:12px; background:#f8d7da; color:#842029; border:1px solid #f5c2c7; border-radius:8px; padding:10px;">
+            {% for message in messages %}
+                <div>{{ message }}</div>
+            {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Enter Username" required>
+            <input type="email" name="email" placeholder="Enter Email" required>
+            <input type="password" name="password" placeholder="Enter Password" required>
+            <button type="submit" class="btn primary-btn full-btn">Signup</button>
+        </form>
+        <p style="margin-top: 12px; text-align:center; color:#cbd5e1;">Admin? <a href="{% url 'admin_signup' %}" style="color:#93c5fd;">Admin signup</a></p>
+    </div>
+</section>
+{% endblock %}

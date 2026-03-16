@@ -1,0 +1,32 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Profile - Buddy AI{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="page-box profile-page">
+        <div class="profile-hero">
+            <div class="avatar-large">{{ first_letter }}</div>
+            <div>
+                <h2>{{ request.user.username }}</h2>
+                <p class="muted">{{ request.user.email }}</p>
+                <p class="muted small">Joined {{ request.user.date_joined|date:"F j, Y" }}</p>
+            </div>
+            <div class="profile-actions">
+                <a href="{% url 'edit_profile' %}" class="btn primary-btn">Edit Profile</a>
+                <a href="{% url 'dashboard' %}" class="btn secondary-btn">Dashboard</a>
+            </div>
+        </div>
+
+        <div class="profile-card">
+            <h3>Account Details</h3>
+            <div class="profile-grid">
+                <div><span>Username</span><strong>{{ request.user.username }}</strong></div>
+                <div><span>Email</span><strong>{{ request.user.email }}</strong></div>
+                <div><span>Role</span><strong>{% if request.user.is_superuser %}Admin{% else %}User{% endif %}</strong></div>
+                <div><span>Member Since</span><strong>{{ request.user.date_joined|date:"F j, Y" }}</strong></div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}UNI AI{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div style="display:flex; align-items:center; gap:10px;">
+            <div class="logo">UA <span style="font-size: 14px; font-weight: normal; color: #a3a3a3; margin-left: 5px;">| UNI AI</span></div>
+        </div>
+
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            {% if request.user.is_authenticated %}
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+                <a href="{% url 'ai_page' %}">AI Bot</a>
+                <span style="color:#e2e8f0; margin-left: 10px;">{{ request.user.username }}</span>
+                <a href="{% url 'logout' %}" style="color:#f8fafc; border:1px solid #2563eb; padding:4px 10px; border-radius:8px; margin-left:8px;">Logout</a>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'signup' %}">Signup</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+    <footer style="margin-top: auto; padding: 40px 20px; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.05); background: #0A0A0A;">
+        <div style="margin-bottom: 20px;">
+            <div style="font-size: 20px; font-weight: 800; color: #ffffff; letter-spacing: 1px; margin-bottom: 5px;">UNI AI</div>
+            <div style="color: #a3a3a3; font-size: 14px;">AI Powered University Assistant</div>
+        </div>
+        <div style="display: flex; justify-content: center; gap: 20px; font-size: 14px;">
+            <a href="#" style="color: #a3a3a3; text-decoration: none; transition: color 0.3s ease;" onmouseover="this.style.color='#3b82f6'" onmouseout="this.style.color='#a3a3a3'">Contact</a>
+            <span style="color: #333;">|</span>
+            <a href="#" style="color: #a3a3a3; text-decoration: none; transition: color 0.3s ease;" onmouseover="this.style.color='#3b82f6'" onmouseout="this.style.color='#a3a3a3'">Privacy Policy</a>
+            <span style="color: #333;">|</span>
+            <a href="#" style="color: #a3a3a3; text-decoration: none; transition: color 0.3s ease;" onmouseover="this.style.color='#3b82f6'" onmouseout="this.style.color='#a3a3a3'">Terms</a>
+        </div>
+    </footer>
+
+</body>
+</html>

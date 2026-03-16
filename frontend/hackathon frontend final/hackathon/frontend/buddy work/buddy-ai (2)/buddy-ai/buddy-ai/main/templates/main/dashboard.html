@@ -1,0 +1,69 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Buddy AI | Dashboard{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="page-box dashboard-page">
+        <div class="dashboard-header">
+            <div class="profile-pill">
+                <a href="{% url 'profile' %}" class="profile-link">
+                    <div class="avatar">{{ first_letter }}</div>
+                    <div>
+                        <div class="greeting">Logged in as</div>
+                        <div class="user-name">{{ request.user.username }}</div>
+                        <div class="user-meta">{{ request.user.email }}</div>
+                    </div>
+                </a>
+            </div>
+            <a href="{% url 'logout' %}" class="btn secondary-btn">Log out</a>
+        </div>
+
+        <div class="dashboard-title">
+            <h1>Buddy AI Admin Dashboard</h1>
+            <p>Manage users, monitor usage, and operate your AI workspace securely.</p>
+        </div>
+
+        <div class="form-panel">
+            <div class="form-header"><strong>AI Quick Prompt</strong></div>
+            <div class="form-body">
+                <input type="text" placeholder="Type your message...">
+                <button class="btn primary-btn">Send</button>
+            </div>
+        </div>
+
+        <div class="chat-area">
+            <div class="chat user">Hello Buddy!</div>
+            <div class="chat ai">Hi! I’m here for you 😊</div>
+        </div>
+
+        <div class="table-header-row">
+            <div>
+                <h2>Saved Users</h2>
+                <p class="muted">Data from database (latest 20 users)</p>
+            </div>
+            <a href="{% url 'download_users_csv' %}" class="btn secondary-btn">Download CSV</a>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>ID</th><th>Username</th><th>Email</th><th>Joined</th></tr>
+                </thead>
+                <tbody>
+                    {% for user in user_data %}
+                    <tr>
+                        <td>{{ user.id }}</td>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.date_joined|date:"M d, Y" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="4">No users found yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

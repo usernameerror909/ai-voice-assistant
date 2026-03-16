@@ -1,0 +1,29 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="page-box">
+        <div class="form-box" style="max-width:500px; margin:0 auto;">
+            <h2>Edit Profile</h2>
+            {% if messages %}
+            <div class="alert-success">
+                {% for message in messages %}
+                <div>{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            <form method="POST" class="edit-form">
+                {% csrf_token %}
+                <label>Username</label>
+                <input type="text" name="username" value="{{ request.user.username }}" required>
+                <label>Email</label>
+                <input type="email" name="email" value="{{ request.user.email }}" required>
+                <button type="submit" class="btn primary-btn full-btn">Save Changes</button>
+            </form>
+            <a href="{% url 'dashboard' %}" class="btn secondary-btn full-btn">Back to Dashboard</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

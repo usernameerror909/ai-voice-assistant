@@ -1,0 +1,45 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Buddy AI | My Dashboard{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="page-box dashboard-page">
+        <div class="dashboard-header">
+            <div class="profile-pill">
+                <div class="avatar">{{ first_letter }}</div>
+                <div>
+                    <div class="greeting">Welcome back,</div>
+                    <div class="user-name">{{ user.username }}</div>
+                    <div class="user-meta">{{ user.email }}</div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a href="{% url 'ai_page' %}" class="btn primary-btn">Open AI</a>
+                <a href="{% url 'profile' %}" class="btn secondary-btn">View Profile</a>
+                <a href="{% url 'edit_profile' %}" class="btn secondary-btn">Edit Profile</a>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-title">Role</div><div class="stat-value">User</div></div>
+            <div class="stat-card"><div class="stat-title">Joined</div><div class="stat-value">{{ user.date_joined|date:"M d, Y" }}</div></div>
+            <div class="stat-card"><div class="stat-title">Total Actions</div><div class="stat-value">--</div></div>
+        </div>
+
+        <div class="profile-card">
+            <div class="card-head"><h3>Quick Profile</h3></div>
+            <div class="card-content">
+                <div><span>Username</span><strong>{{ user.username }}</strong></div>
+                <div><span>Email</span><strong>{{ user.email }}</strong></div>
+                <div><span>User Role</span><strong>User</strong></div>
+                <div><span>Registered</span><strong>{{ user.date_joined|date:"F j, Y" }}</strong></div>
+            </div>
+            <div class="card-footer">
+                <a href="{% url 'profile' %}" class="btn primary-btn">View Full Profile</a>
+                <a href="{% url 'ai_page' %}" class="btn secondary-btn">Launch AI</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

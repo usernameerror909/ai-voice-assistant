@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>AI Assistant</title>
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<div class="ai-page">
+  <div class="main-row">
+    <div class="video-holder">
+      <div class="halo"></div>
+      <video id="videoA" autoplay muted></video>
+      <video id="videoB" autoplay muted></video>
+    </div>
+    <div class="side-panel">
+      <div class="subtitle-control"><span>Subtitles</span><label class="toggle small-toggle"><input id="subtitleToggle" type="checkbox"><span class="slider"></span></label></div>
+      <button id="historyToggle" class="history-btn">History</button>
+    </div>
+  </div>
+  <div class="notes-row">
+    <div id="subtitle" class="subtitle-box"></div>
+    <div id="historyPanel"><div id="history"></div></div>
+  </div>
+  <div class="hint">If stale, hard refresh (Ctrl+F5)</div>
+</div>
+<script src="script.js?v=4"></script>
+</body>
+</html>

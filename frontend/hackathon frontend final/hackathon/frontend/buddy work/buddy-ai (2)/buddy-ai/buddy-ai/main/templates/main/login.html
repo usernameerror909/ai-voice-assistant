@@ -1,0 +1,31 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Buddy AI | Login{% endblock %}
+
+{% block content %}
+<section class="form-section">
+    <div class="form-box">
+        <h2>Student Access</h2>
+        <p>Login to UNI AI to start exploring your university campus and resources.</p>
+
+        {% if messages %}
+            <div style="margin-bottom:12px; background:#f8d7da; color:#842029; border:1px solid #f5c2c7; border-radius:8px; padding:10px;">
+                {% for message in messages %}
+                    <div>{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Enter Username" required>
+            <input type="password" name="password" placeholder="Enter Password" required>
+            <div style="display: flex; justify-content: center; margin-bottom: 12px;">
+                <a href="{% url 'signup' %}" class="btn secondary-btn" style="width: 50%; text-align: center;">Don’t have an account? Sign up</a>
+            </div>
+            <button type="submit" class="btn primary-btn full-btn">Login</button>
+        </form>
+        <p style="margin-top: 12px; text-align:center; color:#cbd5e1;">Admin? <a href="/admin/login/" style="color:#93c5fd;">Admin login</a></p>
+    </div>
+</section>
+{% endblock %}

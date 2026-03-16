@@ -1,0 +1,28 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Admin Signup{% endblock %}
+
+{% block content %}
+<section class="form-section">
+    <div class="form-box">
+        <h2>Admin Signup</h2>
+        <p>Only superuser can create new admin accounts.</p>
+
+        {% if messages %}
+            <div style="margin-bottom:12px; background:#f8d7da; color:#842029; border:1px solid #f5c2c7; border-radius:8px; padding:10px;">
+            {% for message in messages %}
+                <div>{{ message }}</div>
+            {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Enter Admin Username" required>
+            <input type="email" name="email" placeholder="Enter Email" required>
+            <input type="password" name="password" placeholder="Enter Password" required>
+            <button type="submit" class="btn primary-btn full-btn">Create Admin</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
